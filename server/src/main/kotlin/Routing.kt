@@ -6,17 +6,37 @@ import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.routing
+import io.ktor.server.thymeleaf.ThymeleafContent
+import io.ktor.server.http.content.staticResources
+import io.ktor.http.ContentType
+import io.ktor.http.HttpStatusCode
+import io.ktor.server.response.respond
+import java.util.Locale
 
 fun Application.configureRouting() {
     routing {
+        // Serve static files (CSS, images, etc.) from resources/static
+        staticResources("/static", "static")
+
         get("/") {
-            call.respondText("Hello World!")
+            val scenes = SceneManager.scenes
+            val currentIndex = SceneManager.currentSceneIndex
+            val model = mapOf(
+                "scenes" to scenes,
+                "currentIndex" to currentIndex
+            )
+            call.respond(ThymeleafContent("index", model, null, ContentType.Text.Html, Locale.JAPANESE))
         }
 
         post("/scenes") {
-            val scenes = call.receive<List<Scene>>()
-            SceneManager.setScenes(scenes)
-            call.respondText("Scene changed")
+            try {
+                val scenes = call.receive<List<Scene>>()
+                SceneManager.setScenes(scenes)
+                call.respond(HttpStatusCode.Created)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                call.respond(HttpStatusCode.BadRequest, "Invalid scene data")
+            }
         }
 
         post("/scene/next") {
