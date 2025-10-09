@@ -7,46 +7,37 @@ body {
     margin: 0;
     background: #0b0b0c;
     color: #e7e7ea;
-}
-
-header {
-    padding: 16px 20px;
-    background: #15151a;
-    border-bottom: 1px solid #2a2a33;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-h1 {
-    margin: 0;
     font-size: 20px;
 }
 
 main {
-    padding: 20px;
+    padding: 0;
+    height: 100vh;
 }
 
 .empty {
     opacity: 0.7;
+    padding: 24px;
 }
 
 .list {
-    max-width: 900px;
-    margin: 0 auto;
-    border: 1px solid #2a2a33;
-    border-radius: 12px;
-    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    overflow: auto;
     background: #111116;
 }
 
 .row {
     display: grid;
-    grid-template-columns: 56px 1fr 120px 90px;
-    gap: 12px;
-    padding: 12px 16px;
+    grid-template-columns: 80px 1fr 160px 120px;
+    gap: 16px;
+    padding: 18px 22px;
     align-items: center;
     border-top: 1px solid #1e1e26;
+    font-size: 22px;
 }
 
 .row:first-child {
@@ -59,7 +50,7 @@ main {
 }
 
 .name {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .dur, .vis {
@@ -68,44 +59,20 @@ main {
 }
 
 .current {
-    background: linear-gradient(90deg, rgba(65, 120, 255, 0.20), transparent 70%);
+    background: linear-gradient(90deg, rgba(0, 200, 120, 0.18), transparent 70%);
     position: relative;
 }
 
 .badge {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 4px 12px;
     border-radius: 999px;
-    font-size: 12px;
-    background: #2a2f45;
-    color: #cdd7ff;
-    margin-right: 8px;
+    font-size: 14px;
+    margin-right: 10px;
 }
 
-.controls {
-    display: flex;
-    gap: 8px;
-}
-
-button {
-    background: #1c1f2e;
-    color: #e7e7ea;
-    border: 1px solid #2e3353;
-    border-radius: 8px;
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #242946;
-}
-
-footer {
-    max-width: 900px;
-    margin: 12px auto;
-    padding: 0 4px;
-    display: flex;
-    justify-content: space-between;
-    opacity: 0.7;
-    font-size: 12px;
+.badge.next {
+    background: #153d2a;
+    color: #7CFFA7;
+    border: 1px solid #1f5c3d;
 }

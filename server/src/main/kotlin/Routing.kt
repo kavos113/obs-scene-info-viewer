@@ -32,10 +32,21 @@ fun Application.configureRouting() {
 
         get("/") {
             val scenes = SceneManager.scenes
-            val currentIndex = SceneManager.currentSceneIndex
+            val playingIndex = SceneManager.currentSceneIndex
+            val nextIndex = if (scenes.isEmpty()) -1 else (playingIndex + 1) % scenes.size
+            val vmScenes = scenes.map { scene ->
+                val totalSec = scene.duration.inWholeSeconds
+                val mm = totalSec / 60
+                val ss = totalSec % 60
+                mapOf(
+                    "name" to scene.name,
+                    "durationText" to String.format("%d:%02d", mm, ss),
+                    "isShow" to scene.isShow
+                )
+            }
             val model = mapOf(
-                "scenes" to scenes,
-                "currentIndex" to currentIndex
+                "scenes" to vmScenes,
+                "currentIndex" to nextIndex
             )
             call.respond(ThymeleafContent("index", model, null, ContentType.Text.Html, Locale.JAPANESE))
         }

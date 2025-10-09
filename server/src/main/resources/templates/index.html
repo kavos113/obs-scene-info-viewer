@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>シーンプレイリスト</title>
+  <title>次に再生 リスト</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-  <header>
-    <h1>シーン プレイリスト</h1>
-  </header>
   <main>
     <p class="empty" th:if="${#lists.isEmpty(scenes)}">シーンがまだ設定されていません。POST /scenes にリストを送信してください。</p>
 
@@ -17,17 +14,13 @@
       <div class="row" th:each="scene, iter : ${scenes}" th:classappend="${iter.index} == ${currentIndex} ? ' current' : ''">
         <div class="idx" th:text="${iter.index + 1}">1</div>
         <div class="name">
-          <span class="badge" th:if="${iter.index} == ${currentIndex}">再生中</span>
+          <span class="badge next" th:if="${iter.index} == ${currentIndex}">▶ 次に再生</span>
           <span th:text="${scene.name}">Scene Name</span>
         </div>
-        <div class="dur" th:text="${scene.duration}">00:00</div>
+        <div class="dur" th:text="${scene.durationText}">00:00</div>
         <div class="vis" th:text="${scene.isShow} ? '表示' : '非表示'">表示</div>
       </div>
     </div>
   </main>
-  <footer>
-    <div>合計: <span th:text="${#lists.size(scenes)}">0</span> 件</div>
-    <div>現在のインデックス: <span th:text="${#lists.isEmpty(scenes)} ? '-' : ${currentIndex + 1}">-</span></div>
-  </footer>
 </body>
 </html>
