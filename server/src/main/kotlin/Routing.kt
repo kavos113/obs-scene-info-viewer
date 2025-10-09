@@ -10,12 +10,24 @@ import io.ktor.server.thymeleaf.ThymeleafContent
 import io.ktor.server.http.content.staticResources
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
+import io.ktor.server.application.log
+import io.ktor.server.request.receiveText
 import io.ktor.server.response.respond
+import io.ktor.server.routing.application
+import io.ktor.util.logging.error
 import java.util.Locale
+import kotlinx.serialization.Serializable
+import kotlin.time.Duration.Companion.seconds
+
+@Serializable
+private data class SceneRequest(
+    val name: String,
+    val duration: Int,
+    val isShow: Boolean
+)
 
 fun Application.configureRouting() {
     routing {
-        // Serve static files (CSS, images, etc.) from resources/static
         staticResources("/static", "static")
 
         get("/") {
@@ -30,11 +42,12 @@ fun Application.configureRouting() {
 
         post("/scenes") {
             try {
-                val scenes = call.receive<List<Scene>>()
+                val payload = call.receive<List<SceneRequest>>()
+                val scenes = payload.map { Scene(it.name, it.duration.seconds, it.isShow) }
                 SceneManager.setScenes(scenes)
                 call.respond(HttpStatusCode.Created)
             } catch (e: Exception) {
-                e.printStackTrace()
+                application.log.error(e)
                 call.respond(HttpStatusCode.BadRequest, "Invalid scene data")
             }
         }
