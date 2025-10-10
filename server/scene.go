@@ -1,4 +1,4 @@
-package server
+package main
 
 type Scene struct {
 	Name     string `json:"name"`

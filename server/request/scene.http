@@ -1,0 +1,35 @@
+POST localhost:8080/scenes
+Content-Type: application/json
+
+[
+  {
+    "name": "Scene 1",
+    "duration": 120,
+    "is_show": true
+  },
+  {
+    "name": "Scene 2",
+    "duration": 90,
+    "is_show": false
+  },
+  {
+    "name": "Scene 3",
+    "duration": 150,
+    "is_show": true
+  },
+  {
+    "name": "Scene 4",
+    "duration": 60,
+    "is_show": false
+  },
+  {
+    "name": "Scene 5",
+    "duration": 180,
+    "is_show": true
+  },
+  {
+    "name": "Scene 6",
+    "duration": 75,
+    "is_show": false
+  }
+]

@@ -1,7 +1,7 @@
 export interface Scene {
   name: string;
   duration: number;
-  isShow: boolean;
+  is_show: boolean;
 }
 
 export interface WsData {

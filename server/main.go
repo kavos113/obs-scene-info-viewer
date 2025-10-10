@@ -1,4 +1,4 @@
-package server
+package main
 
 import (
 	"net/http"
@@ -50,6 +50,20 @@ type WsResponse struct {
 	Index  int     `json:"index"`
 }
 
+func sendWs(sm *SceneManager) error {
+	mu.Lock()
+	defer mu.Unlock()
+
+	if conn != nil {
+		data := WsResponse{
+			Scenes: sm.Scenes,
+			Index:  sm.Index,
+		}
+		return conn.WriteJSON(data)
+	}
+	return nil
+}
+
 func main() {
 	e := echo.New()
 	e.Use(middleware.Logger())
@@ -66,6 +80,12 @@ func main() {
 			return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request"})
 		}
 		sm.SetScenes(scenes)
+
+		err := sendWs(sm)
+		if err != nil {
+			return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to send WebSocket message"})
+		}
+
 		return c.NoContent(http.StatusOK)
 	})
 
@@ -78,17 +98,9 @@ func main() {
 		}
 		sm.NextScene(req.Name)
 
-		mu.Lock()
-		defer mu.Unlock()
-
-		if conn != nil {
-			data := WsResponse{
-				Scenes: sm.Scenes,
-				Index:  sm.Index,
-			}
-			if err := conn.WriteJSON(data); err != nil {
-				return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to notify clients"})
-			}
+		err := sendWs(sm)
+		if err != nil {
+			return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to send WebSocket message"})
 		}
 
 		return c.NoContent(http.StatusOK)
@@ -102,6 +114,12 @@ func main() {
 			return c.JSON(http.StatusBadRequest, map[string]string{"error": "Invalid request"})
 		}
 		sm.SetIndex(req.Index)
+
+		err := sendWs(sm)
+		if err != nil {
+			return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to send WebSocket message"})
+		}
+
 		return c.NoContent(http.StatusOK)
 	})
 

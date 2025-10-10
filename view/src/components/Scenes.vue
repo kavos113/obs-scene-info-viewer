@@ -4,22 +4,34 @@
 >
 
 import SceneItem from "@/components/Sceneitem.vue";
-import type { Scene, WsData } from "@/script.ts";
+import type { WsData } from "@/script.ts";
+import { computed } from "vue";
 
 const props = defineProps<{
   data: WsData
 }>();
 
+// data.index を先頭に回す + isShow=false を除外したリスト
+const playlistScenes = computed(() => {
+  const scenes = props.data?.scenes ?? [];
+  const n = scenes.length;
+  if (n === 0) return [] as typeof scenes;
+  const start = Math.min(Math.max(props.data.index ?? 0, 0), n - 1);
+  const rotated = scenes.slice(start).concat(scenes.slice(0, start));
+  return rotated.filter(s => s.is_show);
+});
+
+const currentScene = computed(() => props.data?.scenes?.[props.data?.index] ?? null);
 </script>
 
 <template>
   <div class="list">
     <SceneItem
-      v-for="(scene, index) in data.scenes"
+      v-for="(scene, index) in playlistScenes"
       :key="index"
       :scene="scene"
       :index="index"
-      :isPlaying="index === data.index"
+      :isPlaying="scene === currentScene"
     />
   </div>
 </template>
