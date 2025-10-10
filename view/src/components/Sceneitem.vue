@@ -32,22 +32,18 @@ body {
   margin: 0;
   background: #0b0b0c;
   color: #e7e7ea;
-  font-size: 20px;
 }
 
-main {
-  padding: 0;
-  height: 100vh;
-}
-
+/* サイネージ：6行をちょうど表示 */
 .row {
   display: grid;
-  grid-template-columns: 80px 1fr 160px 120px;
-  gap: 16px;
-  padding: 18px 22px;
+  grid-template-columns: 10vw 1fr 18vw; /* 番号 / タイトル / 長さ */
+  gap: 1.5vw;
+  height: calc(100vh / 6);
+  padding: 0 2vw;
   align-items: center;
   border-top: 1px solid #1e1e26;
-  font-size: 22px;
+  font-size: clamp(28px, 4.2vh, 64px);
 }
 
 .row:first-child {
@@ -55,30 +51,28 @@ main {
 }
 
 .name {
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
-.dur, .vis, .idx {
+.dur, .idx {
   font-variant-numeric: tabular-nums;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
-.idx {
-  text-align: right;
-  opacity: 0.7;
-}
+.idx, .dur { text-align: right; }
 
 .current {
-  background: linear-gradient(90deg, rgba(0, 200, 120, 0.18), transparent 70%);
+  background: linear-gradient(90deg, rgba(0, 200, 120, 0.22), transparent 70%);
   position: relative;
 }
 
 .badge {
   display: inline-block;
-  padding: 4px 12px;
+  padding: 0.25em 0.7em;
   border-radius: 999px;
-  font-size: 14px;
-  margin-right: 10px;
+  font-size: 0.55em; /* 親フォントに追従して相対的に表示 */
+  margin-right: 0.6em;
 }
 
 .badge.next {

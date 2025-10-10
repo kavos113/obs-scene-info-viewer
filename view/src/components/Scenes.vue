@@ -60,7 +60,7 @@ main {
   margin: 0;
   border: none;
   border-radius: 0;
-  overflow: auto;
+  overflow: hidden;
   background: #111116;
 }
 
