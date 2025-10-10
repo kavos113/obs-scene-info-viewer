@@ -31,7 +31,7 @@ def send_webhook(scene_name):
     }
 
     payload = {
-        'scene_name': scene_name,
+        'name': scene_name,
     }
 
     try:

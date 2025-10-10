@@ -33,3 +33,20 @@ Content-Type: application/json
     "is_show": false
   }
 ]
+
+###
+POST localhost:8080/scenes
+Content-Type: application/json
+
+[
+  {
+    "name": "シーン",
+    "duration": 120,
+    "is_show": true
+  },
+  {
+    "name": "シーン 2",
+    "duration": 90,
+    "is_show": true
+  }
+]
