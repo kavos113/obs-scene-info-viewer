@@ -45,6 +45,11 @@ func wsHandler(c echo.Context) error {
 	return nil
 }
 
+type WsResponse struct {
+	Scenes []Scene `json:"scenes"`
+	Index  int     `json:"index"`
+}
+
 func main() {
 	e := echo.New()
 	e.Use(middleware.Logger())
@@ -77,7 +82,11 @@ func main() {
 		defer mu.Unlock()
 
 		if conn != nil {
-			if err := conn.WriteJSON(sm.Scenes); err != nil {
+			data := WsResponse{
+				Scenes: sm.Scenes,
+				Index:  sm.Index,
+			}
+			if err := conn.WriteJSON(data); err != nil {
 				return c.JSON(http.StatusInternalServerError, map[string]string{"error": "Failed to notify clients"})
 			}
 		}
