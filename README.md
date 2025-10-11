@@ -1,7 +1,7 @@
 # obs-scene-info-viewer
 
 機能
-- 
+- OBS上でシーンが変わったらserverにリクエスト→フロントエンドにwebsocketを送り，シーンリストが更新される
 
 利用手順
 - serverディレクトリで`go run main.go scene.go`を実行（localhost:8080にサーバーが立ちます）
