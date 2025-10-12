@@ -48,5 +48,15 @@ Content-Type: application/json
     "name": "シーン 2",
     "duration": 90,
     "is_show": true
+  },
+  {
+    "name": "changer",
+    "duration": 60,
+    "is_show": false
+  },
+  {
+    "name": "シーン 3",
+    "duration": 90,
+    "is_show": true
   }
 ]

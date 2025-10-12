@@ -31,7 +31,7 @@ func (sm *SceneManager) GetCurrentScene() *Scene {
 }
 
 func (sm *SceneManager) NextScene(name string) {
-	for {
+	for range sm.Scenes {
 		sm.Index = (sm.Index + 1) % len(sm.Scenes)
 		if sm.Scenes[sm.Index].Name == name {
 			break

@@ -21,7 +21,20 @@ const playlistScenes = computed(() => {
   return rotated.filter(s => s.is_show);
 });
 
-const currentScene = computed(() => props.data?.scenes?.[props.data?.index] ?? null);
+const currentScene = computed(() => {
+  const index = props.data?.index ?? 0;
+  const current = props.data?.scenes?.[index] ?? null;
+  const numScenes = props.data?.scenes?.length ?? 1;
+  if (current?.is_show) return current;
+
+  for (let i = 0; i < numScenes; i++) {
+    const idx = ((index ?? 0) + i) % numScenes;
+    const scene = props.data?.scenes?.[idx];
+    if (scene?.is_show) return scene;
+  }
+
+  return props.data?.scenes?.[props.data?.index] ?? null
+});
 </script>
 
 <template>
